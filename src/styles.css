@@ -1,0 +1,178 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-field: var(--field);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-violet: var(--violet);
+  --color-cyan: var(--cyan);
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, sans-serif;
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+html { color-scheme: dark; }
+:root {
+  --radius: 0.5rem;
+  --background: oklch(0.16 0.035 262);
+  --foreground: oklch(0.95 0.008 255);
+  --card: oklch(0.2 0.04 262);
+  --card-foreground: oklch(0.95 0.008 255);
+  --popover: oklch(0.21 0.04 262);
+  --popover-foreground: oklch(0.95 0.008 255);
+  --primary: oklch(0.8 0.08 80);
+  --primary-foreground: oklch(0.18 0.03 262);
+  --secondary: oklch(0.29 0.045 262);
+  --secondary-foreground: oklch(0.95 0.008 255);
+  --muted: oklch(0.25 0.04 262);
+  --muted-foreground: oklch(0.7 0.03 258);
+  --accent: oklch(0.27 0.045 262);
+  --accent-foreground: oklch(0.95 0.008 255);
+  --destructive: oklch(0.7 0.17 22);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.8 0.08 80);
+  --field: oklch(0.17 0.035 262 / 85%);
+  --gold: oklch(0.82 0.075 82);
+  --gold-soft: oklch(0.893 0.096 89.1);
+  --gold-foreground: oklch(0.18 0.03 262);
+  --violet: oklch(0.55 0.2 295);
+  --cyan: oklch(0.8 0.12 210);
+  --chart-1: oklch(0.82 0.075 82);
+  --chart-2: oklch(0.8 0.12 210);
+  --chart-3: oklch(0.55 0.2 295);
+  --chart-4: oklch(0.7 0.15 160);
+  --chart-5: oklch(0.7 0.17 22);
+  --sidebar: oklch(0.18 0.035 262);
+  --sidebar-foreground: oklch(0.95 0.008 255);
+  --sidebar-primary: oklch(0.82 0.075 82);
+  --sidebar-primary-foreground: oklch(0.18 0.03 262);
+  --sidebar-accent: oklch(0.27 0.045 262);
+  --sidebar-accent-foreground: oklch(0.95 0.008 255);
+  --sidebar-border: oklch(1 0 0 / 9%);
+  --sidebar-ring: oklch(0.8 0.08 80);
+}
+
+@utility bg-grid {
+  background-image: linear-gradient(oklch(1 0 0 / 4%) 1px, transparent 1px), linear-gradient(90deg, oklch(1 0 0 / 4%) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+@utility shadow-card { box-shadow: 0 30px 80px -30px oklch(0 0 0 / 70%), inset 0 1px 0 oklch(1 0 0 / 5%); }
+@utility shadow-gold { box-shadow: 0 8px 24px -10px color-mix(in oklab, var(--gold) 55%, transparent); }
+
+/* Shared original intro identity for the splash and authentication pages. */
+.tf-stage { position: relative; isolation: isolate; overflow: hidden; background: var(--background); }
+.tf-backdrop-img { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; object-fit: cover; }
+.tf-veil {
+  position: absolute; inset: 0; z-index: -2;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--background) 80%, transparent), color-mix(in oklab, var(--background) 65%, transparent) 45%, color-mix(in oklab, var(--background) 92%, transparent));
+}
+.tf-corner { position: absolute; width: 1.25rem; height: 1.25rem; border: 0 solid color-mix(in oklab, var(--gold) 45%, transparent); pointer-events: none; }
+.tf-corner--tl { top: 1.5rem; left: 1.5rem; border-top-width: 1px; border-left-width: 1px; }
+.tf-corner--tr { top: 1.5rem; right: 1.5rem; border-top-width: 1px; border-right-width: 1px; }
+.tf-corner--bl { bottom: 1.5rem; left: 1.5rem; border-bottom-width: 1px; border-left-width: 1px; }
+.tf-corner--br { bottom: 1.5rem; right: 1.5rem; border-bottom-width: 1px; border-right-width: 1px; }
+.tf-emblem { display: block; width: 6rem; aspect-ratio: 1; overflow: visible; filter: drop-shadow(0 0 10px color-mix(in oklab, var(--gold) 45%, transparent)); }
+.tf-emblem--sm { width: 3.75rem; }
+.tf-thread { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
+.tf-ring { fill: none; stroke: var(--gold); stroke-width: 0.6; opacity: 0.4; }
+.tf-warp { stroke: var(--gold); stroke-width: 0.9; stroke-linecap: round; opacity: 0.55; }
+.tf-warp-gap { stroke: var(--background); stroke-width: 3; }
+.tf-wordmark { font-family: "Syncopate", var(--font-display); font-weight: 700; font-size: 1.5rem; line-height: 1.2; letter-spacing: 0; color: var(--gold-soft); text-shadow: 0 0 26px color-mix(in oklab, var(--gold) 25%, transparent); }
+.tf-rule { height: 1px; width: min(17.5rem, 80%); background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.tf-intro .tf-emblem { width: clamp(5.25rem, 9vw, 7.25rem); }
+.tf-intro-wordmark { font-size: clamp(1.125rem, 5vw, 4rem); }
+.tf-emblem--intro .tf-thread { stroke-dasharray: 1 1; animation: tf-draw 2.8s cubic-bezier(0.65, 0, 0.25, 1) both; }
+.tf-spark { fill: none; stroke: var(--gold-soft); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 0.012 2; opacity: 0; }
+@keyframes tf-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .tf-emblem--intro .tf-thread { animation: none; } }
+@media (min-width: 1024px) {
+  .tf-wordmark { font-size: 2rem; }
+  .tf-emblem { width: 7.25rem; }
+}
+@media (max-width: 639px) {
+  .tf-emblem { width: 3.75rem; }
+  .tf-wordmark { font-size: 1.125rem; }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
